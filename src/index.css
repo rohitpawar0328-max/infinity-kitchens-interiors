@@ -1,0 +1,91 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-white/10;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-charcoal font-body text-white antialiased;
+    background-image:
+      radial-gradient(circle at top, rgba(212, 175, 55, 0.15), transparent 30%),
+      linear-gradient(180deg, #111111 0%, #1a1a1a 45%, #131313 100%);
+    min-width: 320px;
+  }
+
+  ::selection {
+    background: rgba(212, 175, 55, 0.32);
+    color: #f6f1e7;
+  }
+
+  body::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  body::-webkit-scrollbar-track {
+    background: #111111;
+  }
+
+  body::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.45);
+    border-radius: 9999px;
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .glass-nav {
+    @apply flex items-center justify-between gap-4 rounded-full border border-white/10 bg-black/40 px-4 py-3 shadow-panel backdrop-blur-xl sm:px-6;
+  }
+
+  .panel {
+    @apply rounded-[2rem] border border-white/10 bg-white/[0.04] shadow-panel backdrop-blur-xl;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.32em] text-gold;
+  }
+
+  .cta-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-charcoal transition duration-300 hover:-translate-y-0.5 hover:bg-[#e5c15a] hover:shadow-gold;
+  }
+
+  .cta-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-mist transition duration-300 hover:border-gold/30 hover:bg-gold/10 hover:text-gold;
+  }
+
+  .contact-chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white/80 transition hover:border-gold/30 hover:text-gold;
+  }
+
+  .service-card {
+    @apply overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] shadow-panel transition duration-500 hover:-translate-y-1 hover:border-gold/30 hover:bg-white/[0.05];
+  }
+
+  .form-label {
+    @apply mb-2 block text-sm font-semibold text-white/80;
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl border border-white/10 bg-black/25 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/40 focus:border-gold/40 focus:bg-black/40;
+  }
+
+  .info-row {
+    @apply flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-4 text-sm text-white/75 transition hover:border-gold/30 hover:text-white;
+  }
+}
